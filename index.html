@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retailflow</title>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- css link -->
+    <link rel="stylesheet" href="./Assets/Css/style.css">
+    <!--Google Font-->
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- Chart JS used for graphs chart-->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+    <section class="bg-[#d9e2e5] font-sans overflow-x-hidden">
+
+        <div class="flex">
+
+            <!-- side bar section-->
+
+            <aside id="sidebar" class="fixed top-0 left-0 z-50 w-64 lg:w-72 h-screen bg-white transition-all
+                                      duration-300 -translate-x-full lg:translate-x-0 ">
+                <!-- Top -->
+                <div>
+
+                    <!-- Logo -->
+                    <div class="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-8 sm:pb-10 mt-10">
+
+                        <!-- Icon -->
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 md:w-16 md:h-16   bg-lime-600 rounded-2xl sm:rounded-3xl
+                                    flex items-center justify-center shadow-lg   shrink-0">
+
+                            <i class="fa-solid fa-cart-shopping text-white text-2xl sm:text-3xl md:text-4xl"></i>
+
+                        </div>
+
+                        <!-- Text -->
+                        <div>
+
+                            <h1 class="text-2xl sm:text-2xl md:text-2xl lg:text-3xl font-black italic leading-none tracking-wide">
+
+                                Retail<span class="text-lime-600">Flow</span>
+
+                            </h1>
+
+                            <p class="text-gray-600 text-sm sm:text-base md:text-lg lg:text-sm mt-1">
+
+                                Smart retail billing
+
+                            </p>
+
+                        </div>
+
+                    </div>
+                    
+
+                    <!-- Menu -->
+                    <nav class="space-y-2 px-4">
+
+                        <!-- Dashboard -->
+                        <button onclick="showPage('dashboardPage')" data-page="dashboardPage"
+                            class="menu-item  w-full r bg-lime-600 text-white shadow-lg rounded-xl px-5 py-4 flex items-center gap-4 text-lg lg:text-2xl shadow-lg transition duration-300">
+
+                            <i class="fa-solid fa-table-cells-large"></i>
+
+                            <span>Dashboard</span>
+
+                        </button>
+
+                        <!-- Products -->
+                        <button onclick="showPage('productsPage')" data-page="productsPage" class=" menu-item w-full  rounded-xl px-5
+                                         py-4 flex items-center gap-4 text-lg lg:text-2xl transition duration-300 ">
+
+                            <i class="fa-solid fa-cube"></i>
+
+                            <span>Products</span>
+
+                        </button>
+
+                        <!-- Customers -->
+                        <button onclick="showPage('customersPage')" data-page="customersPage"
+                            class="menu-item w-full  rounded-xl
+                                         px-5 py-4 flex items-center gap-4 text-lg lg:text-2xl transition duration-300">
+
+                            <i class="fa-solid fa-users"></i>
+
+                            <span>Customers</span>
+
+                        </button>
+
+                        <!-- Billing -->
+                        <button onclick="showPage('billingPage')" data-page="billingPage" class=" menu-item w-full rounded-xl
+                                        px-5 py-4 flex items-center gap-4 text-lg lg:text-2xl transition duration-300">
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                            <span>Billing</span>
+
+                        </button>
+
+                        <!-- Invoices -->
+                        <button onclick="showPage('invoicesPage')" data-page="invoicesPage" class="menu-item w-full  rounded-xl
+                                       px-5 py-4 flex items-center gap-4 text-lg lg:text-2xl transition duration-300">
+
+                            <i class="fa-solid fa-file-invoice"></i>
+
+                            <span>Invoices</span>
+
+                        </button>
+
+                        <!-- Settings -->
+                        <button onclick="showPage('settingsPage')" data-page="settingsPage"
+                            class="menu-item w-full rounded-xl
+                                         px-5 py-4 flex items-center gap-4 text-lg lg:text-2xl transition duration-300">
+
+                            <i class="fa-solid fa-gear"></i>
+
+                            <span>Settings</span>
+
+                        </button>
+
+                    </nav>
+
+                </div>
+
+                <!-- Bottom Profile -->
+                <div class="p-6 lg:p-8">
+
+                    <div class="border-t pt-6 flex items-center gap-4">
+
+                        <div
+                            class="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-lime-600 text-white flex items-center justify-center font-bold">
+
+                            RS
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-lg lg:text-2xl font-semibold">
+                                Retail Shop
+                            </h3>
+
+                            <p class="text-gray-500 text-sm lg:text-base">
+                                Owner
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+            <!-- OVERLAY -->
+            <div id="overlay" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden">
+            </div>
+
+            <!-- side page main 1st page dashboard -->
+
+            <main class="flex-1 lg:ml-72 ml-0 p-4 md:p-6 lg:p-10">
+                <!-- Mobile Top -->
+                <div class="lg:hidden flex items-center justify-between mb-8">
+
+                    <!-- Menu Button -->
+                    <button id="menuBtn"
+                        class="w-12 h-12 rounded-xl bg-white shadow flex items-center justify-center text-xl z-50 relative">
+
+                        <i id="menuIcon" class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                </div>
+                <!-- Dashboard Page -->
+                <section id="dashboardPage" class="page p-4 md:p-6 lg:p-10">
+
+                    <!-- Header -->
+                    <div class="mb-8 lg:mb-10">
+
+                        <h1 class="text-3xl md:text-4xl lg:text-4xl font-bold mb-2">
+                            Dashboard
+                        </h1>
+
+                        <p class="text-gray-700 text-base md:text-lg">
+                            Welcome back! Here's your business overview.
+                        </p>
+
+                    </div>
+
+                    <!-- Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
+
+                        <!-- Card -->
+                        <div
+                            class="bg-white rounded-3xl border border-gray-300 p-4 md:p-6 hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
+
+                            <div class="flex items-center justify-between mb-6">
+
+                                <div
+                                    class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center text-xl md:text-2xl">
+
+                                    <i class="fa-solid fa-chart-line"></i>
+
+                                </div>
+
+                                <span class="text-lg md:text-xl">
+                                    +12.5%
+                                </span>
+
+                            </div>
+
+                            <h2 class="text-3xl md:text-3xl lg:text-4xl font-bold mb-3">
+                                ₹45,280
+                            </h2>
+
+                            <p class="text-gray-600 text-base md:text-lg">
+                                Today's Sales
+                            </p>
+
+                        </div>
+
+                        <!-- Card -->
+                        <div
+                            class="bg-white rounded-3xl border border-gray-300 p-4 md:p-6 hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
+
+                            <div class="flex items-center justify-between mb-6">
+
+                                <div
+                                    class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl md:text-2xl">
+
+                                    <i class="fa-solid fa-receipt"></i>
+
+                                </div>
+
+                                <span class="text-lg md:text-xl">
+                                    +8.5%
+                                </span>
+
+                            </div>
+
+                            <h2 class="text-3xl md:text-3xl lg:text-4xl font-bold mb-3">
+                                127
+                            </h2>
+
+                            <p class="text-gray-600 text-base md:text-lg">
+                                Total invoices
+                            </p>
+
+                        </div>
+
+                        <!-- Card -->
+                        <div
+                            class="bg-white rounded-3xl border border-gray-300 p-4 md:p-6 hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
+
+                            <div class="flex items-center justify-between mb-6">
+
+                                <div
+                                    class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl md:text-2xl">
+
+                                    <i class="fa-solid fa-box"></i>
+
+                                </div>
+
+                                <span class="text-lg md:text-xl">
+                                    245
+                                </span>
+
+                            </div>
+
+                            <h2 class="text-3xl md:text-3xl lg:text-4xl font-bold mb-3">
+                                1,248
+                            </h2>
+
+                            <p class="text-gray-600 text-base md:text-lg">
+                                Products
+                            </p>
+
+                        </div>
+
+                        <!-- Card -->
+                        <div
+                            class="bg-white rounded-3xl border border-gray-300 p-4 md:p-6 hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
+
+                            <div class="flex items-center justify-between mb-6">
+
+                                <div
+                                    class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl md:text-2xl">
+
+                                    <i class="fa-solid fa-user-group"></i>
+
+                                </div>
+
+                                <span class="text-lg md:text-xl">
+                                    +15
+                                </span>
+
+                            </div>
+
+                            <h2 class="text-3xl md:text-3xl lg:text-4xl font-bold mb-3">
+                                892
+                            </h2>
+
+                            <p class="text-gray-600 text-base md:text-lg">
+                                Customers
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 lg:gap-8 mb-10">
+
+                        <!-- Revenue -->
+                        <div class="bg-white rounded-3xl border border-gray-300 p-4 md:p-6">
+
+                            <h2 class="text-2xl md:text-3xl font-bold mb-6">
+                                Weekly Revenue
+                            </h2>
+
+                            <div class="w-full overflow-hidden">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+
+                        </div>
+
+                        <!-- Products -->
+                        <div class="bg-white rounded-3xl border border-gray-300 p-4 md:p-6">
+
+                            <h2 class="text-2xl md:text-3xl font-bold mb-6">
+                                Top Selling Products
+                            </h2>
+
+                            <div class="w-full overflow-hidden">
+                                <canvas id="productChart"></canvas>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <!-- Quick Actions -->
+                    <div class="bg-white rounded-3xl border border-gray-300 p-4 md:p-8">
+
+                        <h2 class="text-2xl md:text-3xl font-bold mb-8">
+                            Quick Actions
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                            <!-- Action -->
+                            <div onclick="showPage('billingPage')"
+                                class="border border-gray-300 rounded-3xl p-5 flex items-center
+                                      gap-5 cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+
+                                <div
+                                    class="w-14 h-14 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center text-2xl">
+
+                                    <i class="fa-solid fa-plus"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3 class="text-xl md:text-2xl font-semibold">
+                                        Create Invoice
+                                    </h3>
+
+                                    <p class="text-gray-500">
+                                        Start new billing
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Action -->
+                            <div onclick="showPage('productsPage')"
+                                class="border border-gray-300 rounded-3xl p-5 flex items-center gap-5 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+
+                                <div
+                                    class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl">
+
+                                    <i class="fa-solid fa-box"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3 class="text-xl md:text-2xl font-semibold">
+                                        Add Product
+                                    </h3>
+
+                                    <p class="text-gray-500">
+                                        Manage inventory
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </section>
+
+
+
+                <!--billing section page-->
+
+
+                <section id="billingPage" class="page hidden min-h-screen bg-[#d9e2e5] p-4 md:p-6 lg:p-10">
+
+                    <!-- Heading -->
+                    <div class="mb-8">
+
+                        <h1 class="text-3xl md:text-4xl font-bold mb-2">
+                            Billing
+                        </h1>
+
+                        <p class="text-gray-700">
+                            Create new invoices quickly
+                        </p>
+
+                    </div>
+
+                    <!-- Top Search -->
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-6">
+
+                        <!-- Search -->
+                        <div class="bg-white rounded-3xl border border-gray-300 p-4 md:p-5">
+
+                            <div class="flex items-center gap-3">
+
+                                <div class="flex-1 relative">
+
+                                    <i
+                                        class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
+                                    <input id="billingSearch" type="text" placeholder="Search product by name or sku"
+                                        class="w-full border border-gray-300 rounded-2xl pl-12 pr-4 py-4 outline-none focus:border-green-600">
+
+                                </div>
+
+                                <!-- Voice -->
+                                <button
+                                    class="w-14 h-14 rounded-2xl bg-green-600 text-white text-2xl hover:scale-105 transition">
+
+                                    <i class="fa-solid fa-microphone"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Customer -->
+                        <div class="bg-white rounded-3xl border border-gray-300 p-4 md:p-5">
+
+                            <label class="block text-lg font-semibold mb-3">
+                                Customer Name (Optional)
+                            </label>
+
+                            <input id="customerNameInput" type="text" placeholder="Enter customer name"
+                                class="w-full border border-gray-300 rounded-2xl px-4 py-4 outline-none focus:border-green-600">
+
+                        </div>
+                        <div class="bg-white rounded-3xl border border-gray-300 p-4 md:p-5">
+
+                            <label class="block text-lg font-semibold mb-3">
+                                Customer Email (Optional)
+                            </label>
+
+                            <input id="customerEmailInput" type="email" placeholder="Enter customer email"
+                                class="w-full border border-gray-300 rounded-2xl px-4 py-4 outline-none focus:border-green-600">
+
+                        </div>
+
+
+                    </div>
+
+                    <!-- Main Billing table products -->
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+                        <!-- Products list -->
+
+                        <div class="bg-white rounded-3xl border border-gray-300 p-5">
+
+                            <h2 class="text-2xl md:text-3xl font-bold mb-6">
+                                Available Products
+                            </h2>
+
+                            <!-- Product List -->
+                            <div class="space-y-4 max-h-[700px] overflow-y-auto pr-2">
+
+                                <!-- Product -->
+                                <div onclick="addProduct('Rice (1kg)', 90)"
+                                    class=" billing-row border border-gray-300 rounded-2xl p-4 flex justify-between items-center cursor-pointer hover:bg-green-50 hover:scale-[1.02] transition">
+
+                                    <div>
+
+                                        <h3 class="text-lg md:text-xl font-semibold">
+                                            Rice (1kg)
+                                        </h3>
+
+                                        <p class="text-gray-500">
+                                            GST 5%
+                                        </p>
+
+                                    </div>
+
+                                    <span class="text-xl font-bold">
+                                        ₹90
+                                    </span>
+
+                                </div>
+
+                                <!-- Product -->
+                                <div onclick="addProduct('Milk (1L)', 40)"
+                                    class=" billing-row border border-gray-300 rounded-2xl p-4 flex justify-between items-center cursor-pointer hover:bg-green-50 hover:scale-[1.02] transition">
+
+                                    <div>
+
+                                        <h3 class="text-lg md:text-xl font-semibold">
+                                            Milk (1L)
+                                        </h3>
+
+                                        <p class="text-gray-500">
+                                            GST 5%
+                                        </p>
+
+                                    </div>
+
+                                    <span class="text-xl font-bold">
+                                        ₹40
+                                    </span>
+
+                                </div>
+
+                                <!-- Product -->
+                                <div onclick="addProduct('Bread', 50)"
+                                    class=" billing-row border border-gray-300 rounded-2xl p-4 flex justify-between items-center cursor-pointer hover:bg-green-50 hover:scale-[1.02] transition">
+
+                                    <div>
+
+                                        <h3 class="text-lg md:text-xl font-semibold">
+                                            Bread
+                                        </h3>
+
+                                        <p class="text-gray-500">
+                                            GST 5%
+                                        </p>
+
+                                    </div>
+
+                                    <span class="text-xl font-bold">
+                                        ₹50
+                                    </span>
+
+                                </div>
+
+                                <!-- Product -->
+                                <div onclick="addProduct('Egg (12pc)', 46)"
+                                    class=" billing-row border border-gray-300 rounded-2xl p-4 flex justify-between items-center cursor-pointer hover:bg-green-50 hover:scale-[1.02] transition">
+
+                                    <div>
+
+                                        <h3 class="text-lg md:text-xl font-semibold">
+                                            Egg (12pc)
+                                        </h3>
+
+                                        <p class="text-gray-500">
+                                            GST 5%
+                                        </p>
+
+                                    </div>
+
+                                    <span class="text-xl font-bold">
+                                        ₹46
+                                    </span>
+
+                                </div>
+
+                                <!-- Product -->
+                                <div onclick="addProduct('Sugar (1kg)', 30)"
+                                    class=" billing-row border border-gray-300 rounded-2xl p-4 flex justify-between items-center cursor-pointer hover:bg-green-50 hover:scale-[1.02] transition">
+
+                                    <div>
+
+                                        <h3 class="text-lg md:text-xl font-semibold">
+                                            Sugar (1kg)
+                                        </h3>
+
+                                        <p class="text-gray-500">
+                                            GST 5%
+                                        </p>
+
+                                    </div>
+
+                                    <span class="text-xl font-bold">
+                                        ₹30
+                                    </span>
+
+                                </div>
+                                <!-- Product -->
+                                <div onclick="addProduct('Sugar (1kg)', 30)"
+                                    class=" billing-row border border-gray-300 rounded-2xl p-4 flex justify-between items-center cursor-pointer hover:bg-green-50 hover:scale-[1.02] transition">
+
+                                    <div>
+
+                                        <h3 class="text-lg md:text-xl font-semibold">
+                                            Wheat (1kg)
+                                        </h3>
+
+                                        <p class="text-gray-500">
+                                            GST 6%
+                                        </p>
+
+                                    </div>
+
+                                    <span class="text-xl font-bold">
+                                        ₹60
+                                    </span>
+
+                                </div>
+                                <!-- Product -->
+                                <div onclick="addProduct('Sugar (1kg)', 30)"
+                                    class=" billing-row border border-gray-300 rounded-2xl p-4 flex justify-between items-center cursor-pointer hover:bg-green-50 hover:scale-[1.02] transition">
+
+                                    <div>
+
+                                        <h3 class="text-lg md:text-xl font-semibold">
+                                            Oil(1L)
+                                        </h3>
+
+                                        <p class="text-gray-500">
+                                            GST 10%
+                                        </p>
+
+                                    </div>
+
+                                    <span class="text-xl font-bold">
+                                        ₹160
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Invoice 2 section generate save print section -->
+
+                        <div class="bg-white rounded-3xl border border-gray-300 p-5 xl:sticky xl:top-5 h-fit">
+
+                            <!-- Header -->
+                            <div class="flex items-center justify-between mb-6">
+
+                                <h2 class="text-2xl md:text-3xl font-bold">
+                                    Invoice Items
+                                </h2>
+
+                                <span id="itemCount" class="text-gray-500">
+                                    0 Items
+                                </span>
+
+                            </div>
+
+                            <!-- Table Header -->
+                            <div
+                                class="hidden md:grid grid-cols-4 gap-4 bg-gray-100 rounded-2xl p-4 font-semibold mb-4">
+
+                                <span>Item</span>
+                                <span>Qty</span>
+                                <span>Price</span>
+                                <span>Total</span>
+
+                            </div>
+
+                            <!-- Dynamic Invoice Items -->
+                            <div id="invoiceItems" class="space-y-4 mb-6">
+
+                                <!-- JS Dynamic -->
+
+                            </div>
+
+                            <!-- Totals -->
+                            <div class="border-t pt-6 space-y-4">
+
+                                <div class="flex justify-between text-lg">
+
+                                    <span>Subtotal:</span>
+
+                                    <span id="subtotal">
+                                        ₹0
+                                    </span>
+
+                                </div>
+
+                                <div class="flex justify-between text-lg">
+
+                                    <span>GST (5%):</span>
+
+                                    <span id="gst">
+                                        ₹0
+                                    </span>
+
+                                </div>
+
+                                <div class="flex justify-between text-2xl font-bold border-t pt-4">
+
+                                    <span>Grand Total:</span>
+
+                                    <span id="grandTotal">
+                                        ₹0
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+
+                                <!-- Generate -->
+                                <button onclick="openInvoice()"
+                                    class="bg-green-600 hover:bg-green-700 text-white rounded-2xl p-5 flex flex-col items-center justify-center gap-2 transition hover:scale-105">
+
+                                    <i class="fa-solid fa-file-invoice text-2xl"></i>
+
+                                    <span class="text-lg font-semibold">
+                                        Generate
+                                    </span>
+
+                                </button>
+
+                                <!-- Save -->
+                                <button onclick="saveInvoice()"
+                                    class="bg-yellow-400 hover:bg-yellow-500 text-white rounded-2xl p-5 flex flex-col items-center justify-center gap-2 transition hover:scale-105">
+
+                                    <i class="fa-solid fa-floppy-disk text-2xl"></i>
+
+                                    <span class="text-lg font-semibold">
+                                        Save
+                                    </span>
+
+                                </button>
+
+                                <!-- Print -->
+                                <button
+                                    class="bg-cyan-500 hover:bg-cyan-600 text-white rounded-2xl p-5 flex flex-col items-center justify-center gap-2 transition hover:scale-105">
+
+                                    <i class="fa-solid fa-print text-2xl"></i>
+
+                                    <span class="text-lg font-semibold">
+                                        Print
+                                    </span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+                <!-- Invoice modal pop up section click generate-->
+
+                <div id="invoiceModal" class="fixed inset-0 bg-black/40 z-50 hidden overflow-y-auto p-4">
+
+                    <div class="bg-white max-w-6xl mx-auto rounded-[30px] p-6 md:p-10">
+
+                        <!-- Header -->
+                        <div class="flex flex-col lg:flex-row justify-between gap-10">
+
+                            <!-- Left -->
+                            <div>
+
+                                <img src="./Assets/Images/logo.png" class="w-60 mb-10">
+
+                                <div class="space-y-2 text-lg">
+
+                                    <p>123 Market Street</p>
+
+                                    <p>City, State 400001</p>
+
+                                    <p>Phone: +91 98765 43210</p>
+
+                                    <p>GST: 22AAAAA0000A1Z5</p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Right -->
+                            <div class="space-y-3 text-lg">
+
+                                <h1 class="text-2xl font-bold mb-6">
+                                    INVOICE
+                                </h1>
+
+                                <p>
+                                    Invoice No:
+                                </p>
+
+                                <h2 class="text-2xl font-bold">
+                                    INV-2026-001
+                                </h2>
+
+                                <p>
+                                    Date:
+                                </p>
+
+                                <h2 id="invoiceDate" class="text-2xl">
+                                </h2>
+
+                                <p>
+                                    Customer Details:
+                                </p>
+
+                                <h2 class="text-xl">
+                                    Rajesh Kumar
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Table -->
+                        <div class="mt-12 border border-gray-300 rounded-3xl overflow-hidden">
+
+                            <!-- Header -->
+                            <div class="grid grid-cols-4 bg-gray-200 px-6 py-5 text-xl font-semibold">
+
+                                <div>Item</div>
+
+                                <div>Qty</div>
+
+                                <div>Price</div>
+
+                                <div>Total</div>
+
+                            </div>
+
+                            <!-- Dynamic Invoice Items -->
+                            <div id="invoicePreviewItems">
+                            </div>
+
+                            <!-- Totals -->
+                            <div class="border-t border-gray-300 p-6">
+
+                                <div class="flex justify-between text-2xl mb-4">
+
+                                    <span>Subtotal:</span>
+
+                                    <span id="previewSubtotal">
+                                        ₹0
+                                    </span>
+
+                                </div>
+
+                                <div class="flex justify-between text-2xl mb-4">
+
+                                    <span>GST:</span>
+
+                                    <span id="previewGST">
+                                        ₹0
+                                    </span>
+
+                                </div>
+
+                                <div class="flex justify-between text-4xl font-bold mt-8">
+
+                                    <span>Grand Total</span>
+
+                                    <span id="previewGrandTotal">
+                                        ₹0
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Buttons -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
+
+                            <button class="bg-green-600 hover:bg-green-700 text-white rounded-2xl py-5 text-2xl">
+
+                                <i class="fa-solid fa-download mr-3"></i>
+
+                                Download PDF
+
+                            </button>
+
+                            <button onclick="window.print()"
+                                class="bg-sky-500 hover:bg-sky-600 text-white rounded-2xl py-5 text-2xl">
+
+                                <i class="fa-solid fa-print mr-3"></i>
+
+                                Print
+
+                            </button>
+
+                            <button onclick="closeInvoiceAndGoToInvoices()"
+                                class="border border-gray-300 rounded-2xl py-5 text-2xl hover:bg-gray-100">
+
+                                Close
+
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- products section page -->
+
+                <section id="productsPage" class="page hidden">
+
+                    <div class="p-4 md:p-6 lg:p-10">
+
+                        <!-- Heading -->
+                        <div class="mb-8">
+
+                            <h1 class="text-3xl lg:text-4xl font-bold text-gray-900">
+                                Product
+                            </h1>
+
+                            <p class="text-gray-600 mt-2 text-sm md:text-base">
+                                Manage your product inventory
+                            </p>
+
+                        </div>
+
+
+                        <!-- Search + Add -->
+                        <div class="bg-white border border-gray-300 rounded-3xl p-4 md:p-6 mb-8">
+
+                            <div class="flex flex-col lg:flex-row gap-4">
+
+                                <!-- Search -->
+                                <div class="flex-1 relative">
+
+                                    <i
+                                        class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-xl">
+                                    </i>
+
+                                    <input id="productSearch" type="text" placeholder="Search product by name or sku"
+                                        class="w-full h-16 rounded-2xl border border-gray-300 pl-14 pr-4 text-lg outline-none focus:border-green-500">
+
+                                </div>
+
+                                <!-- Add Button -->
+                                <button onclick="openProductModal()"
+                                    class="h-16 px-8 rounded-2xl bg-lime-600 hover:bg-lime-700 text-white text-xl font-medium flex items-center justify-center gap-4 transition-all duration-300 hover:scale-105">
+
+                                    <i class="fa-solid fa-plus text-2xl"></i>
+
+                                    <span>Add Product</span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Product Table -->
+                        <div class="bg-white border border-gray-300 rounded-3xl overflow-hidden">
+
+                            <!-- Table Header -->
+                            <div
+                                class="hidden md:grid grid-cols-6 bg-lime-100 px-6 py-6 text-xl font-medium text-gray-900 border-b border-gray-300">
+
+                                <div>Product</div>
+                                <div>SKU</div>
+                                <div>Price</div>
+                                <div>Stock</div>
+                                <div>GST %</div>
+                                <div class="text-center">Actions</div>
+
+                            </div>
+                            <!-- Open product modal page js link page -->
+                            <div id="productModal"
+                                class="fixed inset-0 bg-black/40 hidden flex items-center justify-center z-50 p-4">
+
+                                <!-- Modal Box -->
+                                <div
+                                    class="bg-white w-full max-w-3xl rounded-[2rem] p-6 md:p-10 relative animate-fadeIn">
+
+                                    <!-- Title -->
+                                    <h2 class="text-3xl font-bold mb-10">
+                                        Add New Product
+                                    </h2>
+
+                                    <!-- Form -->
+                                    <div class="space-y-8">
+
+                                        <!-- Product Name -->
+                                        <div>
+
+                                            <label class="block text-xl mb-3">
+                                                Product Name *
+                                            </label>
+
+                                            <input id="productName" type="text"
+                                                class="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-lime-500">
+
+                                        </div>
+
+
+
+                                        <!-- SKU + Stock -->
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                                            <!-- SKU -->
+                                            <div>
+
+                                                <label class="block text-xl mb-3">
+                                                    Barcode / SKU *
+                                                </label>
+
+                                                <input id="productSKU" type="text"
+                                                    class="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-lime-500">
+
+                                            </div>
+
+                                            <!-- Stock -->
+                                            <div>
+
+                                                <label class="block text-xl mb-3">
+                                                    Stock Quantity *
+                                                </label>
+
+                                                <input id="productStock" type="number"
+                                                    class="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-lime-500">
+
+                                            </div>
+
+                                        </div>
+
+
+
+                                        <!-- Price -->
+                                        <div>
+
+                                            <label class="block text-xl mb-3">
+                                                Price (₹) *
+                                            </label>
+
+                                            <input id="productPrice" type="number"
+                                                class="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-lime-500">
+
+                                        </div>
+
+
+
+                                        <!-- GST -->
+                                        <div>
+
+                                            <label class="block text-xl mb-3">
+                                                GST % *
+                                            </label>
+
+                                            <input id="productGST" type="number"
+                                                class="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-lime-500">
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Buttons -->
+                                    <div class="flex flex-col sm:flex-row gap-5 mt-12">
+
+                                        <!-- Cancel -->
+                                        <button onclick="closeProductModal()"
+                                            class="flex-1 border border-gray-300 rounded-2xl py-4 text-2xl hover:bg-gray-100 transition">
+
+                                            Cancel
+
+                                        </button>
+
+                                        <!-- Save -->
+                                        <button onclick="saveProduct()"
+                                            class="flex-1 bg-lime-600 text-white rounded-2xl py-4 text-2xl hover:bg-lime-700 transition">
+
+                                            Save Product
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Product Row default products-->
+                            <div id="productTableBody">
+                                <div
+                                    class=" product-row grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-0 px-6 py-6 border-b border-gray-300 items-center hover:bg-gray-50 transition">
+
+                                    <!-- Mobile Labels -->
+                                    <div class="md:hidden text-sm text-gray-500">Product</div>
+
+                                    <div class="text-xl font-medium">
+                                        Rice (1kg)
+                                    </div>
+
+                                    <div>
+                                        <span class="md:hidden text-sm text-gray-500 mr-2">SKU:</span>
+                                        RIC001
+                                    </div>
+
+                                    <div>
+                                        <span class="md:hidden text-sm text-gray-500 mr-2">Price:</span>
+                                        ₹85
+                                    </div>
+
+                                    <div>
+                                        <span class="md:hidden text-sm text-gray-500 mr-2">Stock:</span>
+                                        150
+                                    </div>
+
+                                    <div>
+                                        <span class="md:hidden text-sm text-gray-500 mr-2">GST:</span>
+                                        5%
+                                    </div>
+
+                                    <!-- Actions -->
+                                    <div class="flex items-center md:justify-center gap-5 text-2xl">
+
+                                        <button class="text-green-700 hover:scale-125 transition">
+
+                                            <i class="fa-solid fa-pen"></i>
+
+                                        </button>
+
+                                        <button class="text-red-500 hover:scale-125 transition">
+
+                                            <i class="fa-solid fa-trash"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- Row -->
+                                <div
+                                    class=" product-row grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-0 px-6 py-6 border-b border-gray-300 items-center hover:bg-gray-50 transition">
+
+                                    <div class="text-xl font-medium">
+                                        Milk (1L)
+                                    </div>
+
+                                    <div>MLK001</div>
+
+                                    <div>₹65</div>
+
+                                    <div>80</div>
+
+                                    <div>5%</div>
+
+                                    <div class="flex items-center md:justify-center gap-5 text-2xl">
+
+                                        <button class="text-green-700 hover:scale-125 transition">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="text-red-500 hover:scale-125 transition">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+                                <!-- Row -->
+                                <div
+                                    class=" product-row grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-0 px-6 py-6 border-b border-gray-300 items-center hover:bg-gray-50 transition">
+
+                                    <div class="text-xl font-medium">
+                                       wheat flour 
+                                    </div>
+
+                                    <div>WHT001</div>
+
+                                    <div>₹95</div>
+
+                                    <div>40</div>
+
+                                    <div>7%</div>
+
+                                    <div class="flex items-center md:justify-center gap-5 text-2xl">
+
+                                        <button class="text-green-700 hover:scale-125 transition">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="text-red-500 hover:scale-125 transition">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+                                <!-- Row -->
+                                <div
+                                    class=" product-row grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-0 px-6 py-6 border-b border-gray-300 items-center hover:bg-gray-50 transition">
+
+                                    <div class="text-xl font-medium">
+                                       Frozen foods 
+                                    </div>
+
+                                    <div>FRZ001</div>
+
+                                    <div>₹110</div>
+
+                                    <div>70</div>
+
+                                    <div>11%</div>
+
+                                    <div class="flex items-center md:justify-center gap-5 text-2xl">
+
+                                        <button class="text-green-700 hover:scale-125 transition">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="text-red-500 hover:scale-125 transition">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+                                <!-- Row -->
+                                <div
+                                    class=" product-row grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-0 px-6 py-6 border-b border-gray-300 items-center hover:bg-gray-50 transition">
+
+                                    <div class="text-xl font-medium">
+                                        Fresh vegetables 
+                                    </div>
+
+                                    <div>FRV007</div>
+
+                                    <div>₹200</div>
+
+                                    <div>50</div>
+
+                                    <div>3%</div>
+
+                                    <div class="flex items-center md:justify-center gap-5 text-2xl">
+
+                                        <button class="text-green-700 hover:scale-125 transition">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="text-red-500 hover:scale-125 transition">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+
+
+                                <!-- Row -->
+                                <div
+                                    class=" product-row grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-0 px-6 py-6 border-b border-gray-300 items-center hover:bg-gray-50 transition">
+
+                                    <div class="text-xl font-medium">
+                                        Bread
+                                    </div>
+
+                                    <div>BRD001</div>
+
+                                    <div>₹40</div>
+
+                                    <div>120</div>
+
+                                    <div>5%</div>
+
+                                    <div class="flex items-center md:justify-center gap-5 text-2xl">
+
+                                        <button class="text-green-700 hover:scale-125 transition">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="text-red-500 hover:scale-125 transition">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- Row -->
+                                <div
+                                    class=" product-row grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-0 px-6 py-6 border-b border-gray-300 items-center hover:bg-gray-50 transition">
+
+                                    <div class="text-xl font-medium">
+                                        Tea Powder
+                                    </div>
+
+                                    <div>TEA001</div>
+
+                                    <div>₹180</div>
+
+                                    <div>65</div>
+
+                                    <div>12%</div>
+
+                                    <div class="flex items-center md:justify-center gap-5 text-2xl">
+
+                                        <button class="text-green-700 hover:scale-125 transition">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <button class="text-red-500 hover:scale-125 transition">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- customer page section -->
+
+                <section id="customersPage" class="page hidden">
+
+                    <div class="p-4 md:p-6 lg:p-10">
+
+                        <!-- Heading -->
+                        <div class="mb-8">
+
+                            <h1 class="text-3xl lg:text-4xl font-bold text-gray-900">
+                                Customers
+                            </h1>
+
+                            <p class="text-gray-600 mt-2 text-sm md:text-base">
+                                Manage your customer details
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- Search + Add -->
+                        <div class="bg-white border border-gray-300 rounded-3xl p-4 md:p-6 mb-8">
+
+                            <div class="flex flex-col lg:flex-row gap-4">
+
+                                <!-- Search -->
+                                <div class="flex-1 relative">
+
+                                    <i
+                                        class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-xl">
+                                    </i>
+
+                                    <input id="customerSearch" type="text" placeholder="Search customer"
+                                        class="w-full h-16 rounded-2xl border border-gray-300 pl-14 pr-4 text-lg outline-none focus:border-green-500">
+
+                                </div>
+
+                                <!-- Add Button -->
+                                <button onclick="openCustomerModal()"
+                                    class="h-16 px-8 rounded-2xl bg-lime-600 hover:bg-lime-700 text-white text-xl font-medium flex items-center justify-center gap-4 transition-all duration-300 hover:scale-105">
+
+                                    <i class="fa-solid fa-plus text-2xl"></i>
+
+                                    <span>Add Customer</span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+                        <!-- open customer modal js link page -->
+
+                        <div id="customerModal"
+                            class="fixed inset-0 bg-black/40 z-50 hidden flex items-center justify-center p-4">
+
+                            <div class="bg-white w-full max-w-3xl rounded-[30px] p-6 md:p-10">
+
+                                <!-- Title -->
+                                <h2 class="text-3xl font-bold mb-10">
+                                    Add New Customer
+                                </h2>
+
+                                <div class="space-y-8">
+
+                                    <!-- Name -->
+                                    <div>
+
+                                        <label class="block text-xl mb-3">
+                                            Customer Name *
+                                        </label>
+
+                                        <input id="customerName" type="text"
+                                            class="w-full border border-gray-300 rounded-2xl p-4 text-lg outline-none focus:ring-2 focus:ring-lime-500">
+
+                                    </div>
+
+                                    <!-- Phone -->
+                                    <div>
+
+                                        <label class="block text-xl mb-3">
+                                            Phone Number *
+                                        </label>
+
+                                        <input id="customerPhone" type="text"
+                                            class="w-full border border-gray-300 rounded-2xl p-4 text-lg outline-none focus:ring-2 focus:ring-lime-500">
+
+                                    </div>
+
+                                    <!-- Email -->
+                                    <div>
+
+                                        <label class="block text-xl mb-3">
+                                            Email
+                                        </label>
+
+                                        <input id="customerEmail" type="email"
+                                            class="w-full border border-gray-300 rounded-2xl p-4 text-lg outline-none focus:ring-2 focus:ring-lime-500">
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Buttons -->
+                                <div class="flex flex-col md:flex-row justify-end gap-5 mt-12">
+
+                                    <!-- Cancel -->
+                                    <button onclick="closeCustomerModal()"
+                                        class="w-full md:w-60 border border-gray-300 rounded-2xl py-4 text-xl hover:bg-gray-100 transition">
+
+                                        Cancel
+
+                                    </button>
+
+                                    <!-- Save -->
+                                    <button onclick="saveCustomer()"
+                                        class="w-full md:w-72 bg-lime-600 hover:bg-lime-700 text-white rounded-2xl py-4 text-xl transition">
+
+                                        Save Customer
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Customer Table -->
+                        <div class="bg-white border border-gray-300 rounded-3xl overflow-hidden">
+
+
+                            <!-- Row -->
+                            <!-- Customer Table -->
+                            <div class="bg-white border border-gray-300 rounded-3xl overflow-hidden">
+
+                                <!-- Table Header -->
+                                <div
+                                    class="hidden md:grid grid-cols-5 bg-lime-100 px-6 py-5 text-xl font-semibold border-b border-gray-300">
+
+                                    <div>Customer Name</div>
+
+                                    <div>Phone</div>
+
+                                    <div>Email</div>
+
+                                    <div>Total Purchases</div>
+
+                                    <div>Actions</div>
+
+                                </div>
+
+
+                                <!-- dynamic customer add section -->
+                                <div id="customerTableBody">
+
+                                    <!-- Existing Customer -->
+                                    <div
+                                        class="customer-row grid grid-cols-1 md:grid-cols-5 gap-4 px-6 py-6 border-b border-gray-300 items-center hover:bg-gray-50 transition">
+
+                                        <div class="customer-name text-xl font-medium">
+                                            Rajesh Kumar
+                                        </div>
+
+                                        <div class="customer-phone">
+                                            +91 98765 43210
+                                        </div>
+
+                                        <div class="customer-email">
+                                            rajesh@email.com
+                                        </div>
+
+                                        <div>
+                                            ₹45,280
+                                        </div>
+
+                                        <div class="flex items-center md:justify-center gap-5 text-2xl">
+
+                                            <button onclick="editCustomer(this)"
+                                                class="text-green-700 hover:scale-125 transition">
+
+                                                <i class="fa-solid fa-pen"></i>
+
+                                            </button>
+
+                                            <button onclick="deleteCustomer(this)"
+                                                class="text-red-500 hover:scale-125 transition">
+
+                                                <i class="fa-solid fa-trash"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Row -->
+                            <div
+                                class=" customer-row grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-0 px-6 py-6 border-b border-gray-300 items-center hover:bg-gray-50 transition">
+
+                                <div>
+
+                                    <h3 class="text-xl font-medium">
+                                        Priya Sharma
+                                    </h3>
+
+                                </div>
+
+                                <div>
+                                    +91 98765 43210
+                                </div>
+
+                                <div>
+                                    priya@email.com
+                                </div>
+
+                                <div>
+                                    ₹32,150
+                                </div>
+
+                                <div class="flex items-center md:justify-center gap-5 text-2xl">
+
+                                    <button onclick="editCustomer(this)"
+                                        class="text-green-700 hover:scale-125 transition">
+
+                                        <i class="fa-solid fa-pen"></i>
+
+                                    </button>
+
+                                    <button onclick="deleteCustomer(this)"
+                                        class="text-red-500 hover:scale-125 transition">
+
+                                        <i class="fa-solid fa-trash"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Row -->
+                            <div
+                                class=" customer-row  grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-0 px-6 py-6 border-b border-gray-300 items-center hover:bg-gray-50 transition">
+
+                                <div>
+
+                                    <h3 class="text-xl font-medium">
+                                        Amit Kumar
+                                    </h3>
+
+                                </div>
+
+                                <div>
+                                    +91 98765 43210
+                                </div>
+
+                                <div>
+                                    amit@email.com
+                                </div>
+
+                                <div>
+                                    ₹21,450
+                                </div>
+
+                                <div class="flex items-center md:justify-center gap-5 text-2xl">
+
+                                    <button onclick="editCustomer(this)"
+                                        class="text-green-700 hover:scale-125 transition">
+
+                                        <i class="fa-solid fa-pen"></i>
+
+                                    </button>
+
+                                    <button onclick="deleteCustomer(this)"
+                                        class="text-red-500 hover:scale-125 transition">
+
+                                        <i class="fa-solid fa-trash"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Row -->
+                            <div
+                                class=" customer-row grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-0 px-6 py-6 items-center hover:bg-gray-50 transition">
+
+                                <div>
+
+                                    <h3 class="text-xl font-medium">
+                                        Vikram
+                                    </h3>
+
+                                </div>
+
+                                <div>
+                                    +91 98765 43210
+                                </div>
+
+                                <div>
+                                    vikram@email.com
+                                </div>
+
+                                <div>
+                                    ₹19,800
+                                </div>
+
+                                <div class="flex items-center md:justify-center gap-5 text-2xl">
+
+                                    <button onclick="editCustomer(this)"
+                                        class="text-green-700 hover:scale-125 transition">
+
+                                        <i class="fa-solid fa-pen"></i>
+
+                                    </button>
+
+                                    <button onclick="deleteCustomer(this)"
+                                        class="text-red-500 hover:scale-125 transition">
+
+                                        <i class="fa-solid fa-trash"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- invoice page section -->
+
+                <section id="invoicesPage" class="page hidden">
+
+                    <div class="p-4 md:p-6 lg:p-10">
+
+                        <!-- Heading -->
+                        <div class="mb-8">
+
+                            <h1 class="text-3xl lg:text-4xl font-bold text-gray-900">
+                                Invoices
+                            </h1>
+
+                            <p class="text-gray-600 mt-2 text-sm md:text-base">
+                                Manage customer invoices
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- Search -->
+                        <div class="bg-white border border-gray-300 rounded-3xl p-4 md:p-6 mb-8">
+
+                            <div class="relative">
+
+                                <i
+                                    class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-xl">
+                                </i>
+
+                                <input id="invoiceSearch" type="text" placeholder="Search invoice by ID or customer"
+                                    class="w-full h-16 rounded-2xl border border-gray-300 pl-14 pr-4 text-lg outline-none focus:border-green-500">
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Invoice Table -->
+                        <div class="bg-white border border-gray-300 rounded-3xl overflow-hidden">
+
+                            <!-- Row -->
+                            <!-- Invoice Table -->
+                            <div class="bg-white border border-gray-300 rounded-3xl overflow-hidden">
+
+                                <!-- Header -->
+                                <div
+                                    class="hidden md:grid grid-cols-6 bg-lime-100 px-6 py-5 text-xl font-semibold border-b border-gray-300">
+
+                                    <div>Invoice ID</div>
+
+                                    <div>Customer</div>
+
+                                    <div>Amount</div>
+
+                                    <div>Date</div>
+
+                                    <div>Status</div>
+
+                                    <div>Actions</div>
+
+                                </div>
+
+
+
+                                <!-- dynamically add invoice row -->
+                                <div id="invoiceTableBody">
+
+                                    <!-- Existing Invoice -->
+                                    <div
+                                        class="invoice-row grid grid-cols-2 md:grid-cols-6 gap-4 px-6 py-5 border-b border-gray-300 items-center">
+
+                                        <div class="font-semibold">
+                                            INV-2026-001
+                                        </div>
+
+                                        <div>
+                                            Rajesh Kumar
+                                        </div>
+
+                                        <div>
+                                            ₹4,280
+                                        </div>
+
+                                        <div>
+                                            20/03/2026
+                                        </div>
+
+                                        <div class="text-green-600 font-semibold">
+                                            Paid
+                                        </div>
+
+                                        <div>
+
+                                            <button class="text-green-600 text-2xl hover:scale-125 transition">
+
+                                                <i class="fa-solid fa-eye"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+                                    <div
+                                        class="invoice-row grid grid-cols-2 md:grid-cols-6 gap-4 px-6 py-5 border-b border-gray-300 items-center">
+
+                                        <div class="font-semibold">
+                                            INV-2026-002
+                                        </div>
+
+                                        <div>
+                                            Raveena
+                                        </div>
+
+                                        <div>
+                                            ₹8,280
+                                        </div>
+
+                                        <div>
+                                            20/03/2026
+                                        </div>
+
+                                        <div class="text-green-600 font-semibold">
+                                            Paid
+                                        </div>
+
+                                        <div>
+
+                                            <button class="text-green-600 text-2xl hover:scale-125 transition">
+
+                                                <i class="fa-solid fa-eye"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+                                    <div
+                                        class="invoice-row grid grid-cols-2 md:grid-cols-6 gap-4 px-6 py-5 border-b border-gray-300 items-center">
+
+                                        <div class="font-semibold">
+                                            INV-2026-001
+                                        </div>
+
+                                        <div>
+                                            Amit Patel
+                                        </div>
+
+                                        <div>
+                                            ₹9,280
+                                        </div>
+
+                                        <div>
+                                            20/03/2026
+                                        </div>
+
+                                        <div class="text-green-600 font-semibold">
+                                            Paid
+                                        </div>
+
+                                        <div>
+
+                                            <button class="text-green-600 text-2xl hover:scale-125 transition">
+
+                                                <i class="fa-solid fa-eye"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+                                    <div
+                                        class=" invoice-row grid grid-cols-2 md:grid-cols-6 gap-4 px-6 py-5 border-b border-gray-300 items-center">
+
+                                        <div class="font-semibold">
+                                            INV-2026-005
+                                        </div>
+
+                                        <div>
+                                            Anita Desai
+                                        </div>
+
+                                        <div>
+                                            ₹9,270
+                                        </div>
+
+                                        <div>
+                                            20/03/2026
+                                        </div>
+
+                                        <div class="text-red-600 font-semibold">
+                                            Cancelled
+                                        </div>
+
+                                        <div>
+
+                                            <button class="text-green-600 text-2xl hover:scale-125 transition">
+
+                                                <i class="fa-solid fa-eye"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+                                    <div
+                                        class="invoice-row grid grid-cols-2 md:grid-cols-6 gap-4 px-6 py-5 border-b border-gray-300 items-center">
+
+                                        <div class="font-semibold">
+                                            INV-2026-006
+                                        </div>
+
+                                        <div>
+                                            Priya Sharma
+                                        </div>
+
+                                        <div>
+                                            ₹7,280
+                                        </div>
+
+                                        <div>
+                                            20/03/2026
+                                        </div>
+
+                                        <div class="text-orange-600 font-semibold">
+                                            Pending
+                                        </div>
+
+                                        <div>
+
+                                            <button class="text-green-600 text-2xl hover:scale-125 transition">
+
+                                                <i class="fa-solid fa-eye"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                </section>
+
+
+
+
+                <!-- settings page section -->
+
+                <section id="settingsPage" class="page hidden">
+
+                    <div class="p-4 md:p-6 lg:p-10 space-y-8">
+
+                        <!-- Heading -->
+                        <div>
+
+                            <h1 class="text-3xl lg:text-4xl font-bold text-gray-900">
+                                Settings
+                            </h1>
+
+                            <p class="text-gray-600 mt-2 text-sm md:text-base">
+                                Manage your shop settings and preferences
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- SHOP INFO -->
+                        <div class="bg-white border border-gray-300 rounded-3xl p-6 lg:p-10">
+
+                            <h2 class="text-3xl font-bold mb-8">
+                                Shop Information
+                            </h2>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                                <!-- Shop Name -->
+                                <div>
+
+                                    <label class="text-xl font-medium block mb-3">
+                                        Shop Name *
+                                    </label>
+
+                                    <input type="text" placeholder="Enter your shop name"
+                                        class="w-full h-16 rounded-2xl border border-gray-300 px-5 text-lg outline-none focus:border-green-500">
+
+                                </div>
+
+                                <!-- Owner -->
+                                <div>
+
+                                    <label class="text-xl font-medium block mb-3">
+                                        Owner Name *
+                                    </label>
+
+                                    <input type="text" placeholder="Enter your owner name"
+                                        class="w-full h-16 rounded-2xl border border-gray-300 px-5 text-lg outline-none focus:border-green-500">
+
+                                </div>
+
+                                <!-- Phone -->
+                                <div>
+
+                                    <label class="text-xl font-medium block mb-3">
+                                        Phone Number *
+                                    </label>
+
+                                    <input type="text" placeholder="+91 9876543210"
+                                        class="w-full h-16 rounded-2xl border border-gray-300 px-5 text-lg outline-none focus:border-green-500">
+
+                                </div>
+
+                                <!-- Email -->
+                                <div>
+
+                                    <label class="text-xl font-medium block mb-3">
+                                        Email
+                                    </label>
+
+                                    <input type="email" placeholder="shop@example.com"
+                                        class="w-full h-16 rounded-2xl border border-gray-300 px-5 text-lg outline-none focus:border-green-500">
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Address -->
+                            <div class="mt-8">
+
+                                <label class="text-xl font-medium block mb-3">
+                                    Shop Address
+                                </label>
+
+                                <textarea placeholder="Enter your Shop address"
+                                    class="w-full h-40 rounded-2xl border border-gray-300 p-5 text-lg outline-none resize-none focus:border-green-500"></textarea>
+
+                            </div>
+
+
+
+                            <!-- GST + Upload -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+
+                                <!-- GST -->
+                                <div>
+
+                                    <label class="text-xl font-medium block mb-3">
+                                        GST Number (Optional)
+                                    </label>
+
+                                    <input type="text" placeholder="22AAAAA0000A1Z5"
+                                        class="w-full h-16 rounded-2xl border border-gray-300 px-5 text-lg outline-none focus:border-green-500">
+
+                                </div>
+
+
+
+                                <!-- Upload -->
+                                <div>
+
+                                    <label class="text-xl font-medium block mb-3">
+                                        Upload Logo (Optional)
+                                    </label>
+
+                                    <div
+                                        class="border-2 border-dashed border-gray-300 rounded-2xl h-40 flex flex-col items-center justify-center text-center cursor-pointer hover:border-green-500 transition">
+
+                                        <i class="fa-solid fa-cloud-arrow-up text-5xl text-gray-400 mb-4"></i>
+
+                                        <p class="text-gray-500">
+                                            Click to upload or drag and drop
+                                        </p>
+
+                                        <p class="text-gray-400 text-sm mt-1">
+                                            PNG, JPG up to 2MB
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- TAX SETTINGS -->
+                        <div class="bg-white border border-gray-300 rounded-3xl p-6 lg:p-10">
+
+                            <h2 class="text-3xl font-bold mb-8">
+                                Tax Settings
+                            </h2>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                                <!-- GST -->
+                                <div>
+
+                                    <label class="text-xl font-medium block mb-3">
+                                        Default GST %
+                                    </label>
+
+                                    <input type="text" value="5%"
+                                        class="w-full h-16 rounded-2xl border border-gray-300 px-5 text-lg outline-none focus:border-green-500">
+
+                                </div>
+
+
+
+                                <!-- Prefix -->
+                                <div>
+
+                                    <label class="text-xl font-medium block mb-3">
+                                        Invoice Prefix
+                                    </label>
+
+                                    <input type="text" value="INV"
+                                        class="w-full h-16 rounded-2xl border border-gray-300 px-5 text-lg outline-none focus:border-green-500">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- TEMPLATE -->
+                        <div class="bg-white border border-gray-300 rounded-3xl p-6 lg:p-10">
+
+                            <h2 class="text-3xl font-bold mb-8">
+                                Invoice Template
+                            </h2>
+
+
+
+                            <!-- Template 1 -->
+                            <div
+                                class="border border-gray-300 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-6">
+
+                                <div>
+
+                                    <h3 class="text-2xl font-semibold">
+                                        Classic Template
+                                    </h3>
+
+                                    <p class="text-gray-600 mt-2">
+                                        Simple and professional invoice layout
+                                    </p>
+
+                                </div>
+
+                                <button class="bg-lime-600 text-white px-10 py-4 rounded-xl text-xl">
+                                    Active
+                                </button>
+
+                            </div>
+
+
+
+                            <!-- Template 2 -->
+                            <div
+                                class="border border-gray-300 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+
+                                <div>
+
+                                    <h3 class="text-2xl font-semibold">
+                                        Modern Template
+                                    </h3>
+
+                                    <p class="text-gray-600 mt-2">
+                                        Contemporary design with vibrant colors
+                                    </p>
+
+                                </div>
+
+                                <button
+                                    class="border border-lime-600 text-gray-900 px-10 py-4 rounded-xl text-xl hover:bg-lime-50 transition">
+                                    Available
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- VOICE SETTINGS -->
+                        <div class="bg-white border border-gray-300 rounded-3xl p-6 lg:p-10">
+
+                            <h2 class="text-3xl font-bold mb-8">
+                                Voice Command Settings
+                            </h2>
+
+
+
+                            <!-- Toggle -->
+                            <div class="border border-gray-300 rounded-2xl p-6 flex items-center justify-between mb-6">
+
+                                <div>
+
+                                    <h3 class="text-2xl font-semibold">
+                                        Enable Voice Billing
+                                    </h3>
+
+                                    <p class="text-gray-600 mt-2">
+                                        Use microphone for quick product entry
+                                    </p>
+
+                                </div>
+
+                                <button class="w-20 h-10 bg-lime-600 rounded-full flex items-center px-1">
+
+                                    <div class="w-8 h-8 bg-white rounded-full ml-auto"></div>
+
+                                </button>
+
+                            </div>
+
+
+
+                            <!-- Toggle -->
+                            <div class="border border-gray-300 rounded-2xl p-6 flex items-center justify-between">
+
+                                <div>
+
+                                    <h3 class="text-2xl font-semibold">
+                                        Auto-save Invoices
+                                    </h3>
+
+                                    <p class="text-gray-600 mt-2">
+                                        Automatically save invoices as drafts
+                                    </p>
+
+                                </div>
+
+                                <button class="w-20 h-10 bg-lime-600 rounded-full flex items-center px-1">
+
+                                    <div class="w-8 h-8 bg-white rounded-full ml-auto"></div>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- APPEARANCE -->
+                        <div class="bg-white border border-gray-300 rounded-3xl p-6 lg:p-10">
+
+                            <h2 class="text-3xl font-bold mb-8">
+                                Appearance
+                            </h2>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                                <!-- Light -->
+                                <div id="lightModeCard" onclick="enableLightMode()"
+                                    class="border-2 border-lime-600 rounded-2xl p-6 flex items-center justify-between cursor-pointer hover:shadow-lg transition">
+
+                                    <div class="flex items-center gap-5">
+
+                                        <i id="lightCheck" class="fa-regular fa-sun text-4xl"></i>
+
+                                        <div>
+
+                                            <h3 class="text-2xl font-semibold">
+                                                Light Mode
+                                            </h3>
+
+                                            <p class="text-gray-600 mt-2">
+                                                Clean and bright interface
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                    <i class="fa-regular fa-circle-check text-4xl text-lime-600"></i>
+
+                                </div>
+
+
+
+                                <!-- Dark -->
+                                <div id="darkModeCard" onclick="enableDarkMode()"
+                                    class="border border-gray-300 rounded-2xl p-6 flex items-center justify-between cursor-pointer hover:shadow-lg transition">
+
+                                    <div class="flex items-center gap-5">
+
+                                        <i id="darkCheck" class="fa-regular fa-moon text-4xl"></i>
+
+                                        <div>
+
+                                            <h3 class="text-2xl font-semibold">
+                                                Dark Mode
+                                            </h3>
+
+                                            <p class="text-gray-600 mt-2">
+                                                Easy on the eyes
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Save Button -->
+                        <div class="flex justify-end">
+
+                            <button
+                                class="bg-lime-600 hover:bg-lime-700 text-white px-10 py-5 rounded-2xl text-2xl font-medium shadow-lg transition flex items-center gap-4">
+
+                                <i class="fa-regular fa-floppy-disk"></i>
+
+                                Save Settings
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+    </section>
+
+    </main>
+
+    </div>
+
+    <!--mail cdn js link for email invoice-->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!--Js file -->
+    <script src="./Assets/Js/script.js"></script>
+</body>
+
+</html>
